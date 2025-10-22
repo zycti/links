@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Doneren — Zycti</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+  </head>
+  <body class="donation-page">
+    <canvas id="bgChart"></canvas>
+    <div class="content donation-content">
+      <div class="glitch-wrap">
+        <img class="glitch-img" src="https://i.ibb.co/xqrHKNT7/41.jpg" alt="Zycti profielfoto">
+        <img class="glitch-img ghost" src="https://i.ibb.co/xqrHKNT7/41.jpg" alt="" aria-hidden="true">
+        <img class="glitch-img ghost" src="https://i.ibb.co/xqrHKNT7/41.jpg" alt="" aria-hidden="true">
+      </div>
+      <div class="glitch-title">
+        <h1>Donate</h1>
+        <h1 class="ghost">Donate</h1>
+        <h1 class="ghost">Donate</h1>
+      </div>
+      <p class="donation-intro">
+        Your generosity keeps the community thriving, fuels new ideas, and makes it possible
+        to deliver even more value. Every contribution, no matter the size, means the world. 💜
+      </p>
+
+      <p class="donation-helper">Select a wallet below to copy the address instantly.</p>
+
+      <ul class="wallet-list">
+        <li>
+          <button class="wallet-row" type="button" data-address="bc1qrz28nzy74au8zpjr87y42cpnk54d9yc0jzk2yh">
+            <span class="wallet-icon btc"></span>
+            <span class="wallet-info">
+              <span class="wallet-name">Bitcoin</span>
+              <span class="wallet-address">bc1qrz28nzy74au8zpjr87y42cpnk54d9yc0jzk2yh</span>
+            </span>
+            <span class="wallet-arrow">›</span>
+          </button>
+        </li>
+        <li>
+          <button class="wallet-row" type="button" data-address="0xC9bbF6672e6dA01AD275eb9c8df07Ef16652f211">
+            <span class="wallet-icon eth"></span>
+            <span class="wallet-info">
+              <span class="wallet-name">Ethereum</span>
+              <span class="wallet-address">0xC9bbF6672e6dA01AD275eb9c8df07Ef16652f211</span>
+            </span>
+            <span class="wallet-arrow">›</span>
+          </button>
+        </li>
+        <li>
+          <button class="wallet-row" type="button" data-address="0xC9bbF6672e6dA01AD275eb9c8df07Ef16652f211">
+            <span class="wallet-icon bnb"></span>
+            <span class="wallet-info">
+              <span class="wallet-name">BNB</span>
+              <span class="wallet-address">0xC9bbF6672e6dA01AD275eb9c8df07Ef16652f211</span>
+            </span>
+            <span class="wallet-arrow">›</span>
+          </button>
+        </li>
+        <li>
+          <button class="wallet-row" type="button" data-address="3gDgW3TWM2qr9swmJbLtefEjxb15GZVXN6QYxz3C51Tj">
+            <span class="wallet-icon sol"></span>
+            <span class="wallet-info">
+              <span class="wallet-name">Solana</span>
+              <span class="wallet-address">3gDgW3TWM2qr9swmJbLtefEjxb15GZVXN6QYxz3C51Tj</span>
+            </span>
+            <span class="wallet-arrow">›</span>
+          </button>
+        </li>
+        <li>
+          <button class="wallet-row" type="button" data-address="TKWzFb8cX7WN3xnnEgRBJGncR6nh8M5bEu">
+            <span class="wallet-icon trx"></span>
+            <span class="wallet-info">
+              <span class="wallet-name">Tron</span>
+              <span class="wallet-address">TKWzFb8cX7WN3xnnEgRBJGncR6nh8M5bEu</span>
+            </span>
+            <span class="wallet-arrow">›</span>
+          </button>
+        </li>
+      </ul>
+
+      <a class="link back-link" href="index.html">← Back to all links</a>
+    </div>
+    <script>
+      document.querySelectorAll(".wallet-row").forEach((row) => {
+        const address = row.dataset.address;
+        if (!address) return;
+
+        row.addEventListener("click", () => {
+          navigator.clipboard
+            .writeText(address)
+            .then(() => {
+              row.classList.add("copied");
+              setTimeout(() => {
+                row.classList.remove("copied");
+              }, 2200);
+            })
+            .catch(() => {
+              row.classList.add("copy-error");
+              setTimeout(() => {
+                row.classList.remove("copy-error");
+              }, 1800);
+            });
+        });
+      });
+    </script>
+  </body>
+</html>
